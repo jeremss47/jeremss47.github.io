@@ -192,6 +192,49 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
 .mrow[data-e]{cursor:pointer}
 .mrow[data-e]:active{background:#EEF4FB}
 @media (max-width:820px){#modal{max-height:92vh;overflow:auto}#modal input[type=text],#modal select{font-size:16px}}
+
+/* ---------- téléphone : planning d'abord ---------- */
+@media (max-width:820px){
+  body.mob{font-size:15px;background:#F2F4F7}
+  body.mob header,body.mob #dashboard{display:none!important}
+  body.mob main{padding:0}
+  body.mob #alerteBanner{padding:10px 14px;font-size:13px}
+  #mTop{position:sticky;top:0;z-index:20;background:#1F4E78;padding-top:env(safe-area-inset-top);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+  #mTop .mbar{position:static;background:transparent;border:none;padding:8px 10px}
+  #mTop .mnav{padding-bottom:2px}
+  #mTop .mbar button,#mTop .mbar select{min-height:44px;font-size:15px;border:none;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;padding:8px 12px}
+  #mTop .mbar select{flex:1;min-width:0;background:#fff;color:#1F4E78;font-weight:bold}
+  #mTop .mbar .nav{min-width:52px;font-size:26px;line-height:1}
+  #mTop #mToday.on,#mTop #mSem.on{background:#fff;color:#1F4E78;font-weight:bold}
+  #mDateLbl{flex:1;position:relative;text-align:center;color:#fff;font-size:18px;font-weight:bold;min-height:44px;display:flex;align-items:center;justify-content:center}
+  #mDateLbl span::first-letter{text-transform:uppercase}
+  #mDateLbl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:none}
+  #mStatus{font-size:11px;font-weight:normal;text-align:center;padding:0 10px 6px;min-height:0;margin:0;color:#CFE3F5!important}
+  .mday{margin:10px;border-radius:12px;border:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .mday h4{padding:10px 14px;font-size:15px}
+  .mrow{min-height:54px;padding:10px 14px;font-size:15px}
+  .mrow .who{min-width:110px}
+  .mrow .what .slot,.mrow .what .badge{font-size:14px;padding:3px 6px;border-radius:6px}
+  .mrow.off .who{font-weight:normal;color:#777}
+  .mrow.off .what{color:#2E75B6;font-size:20px}
+  .msub{padding:6px 14px;font-size:11px;color:#888;background:#FAFAFA;border-top:1px solid #eee;text-transform:uppercase;letter-spacing:.04em}
+  .mtot{padding:10px 14px;font-size:13px}
+  body.mob #ovl{align-items:flex-end}
+  body.mob #modal{width:100%;max-width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom))}
+  body.mob #modal h3{font-size:18px}
+  body.mob #modal .dt{font-size:14px}
+  body.mob #modal label{font-size:13px;margin-top:10px}
+  body.mob #modal input[type=text],body.mob #modal select{font-size:16px;padding:11px;border-radius:8px}
+  body.mob #modal .chk{font-size:14px;margin-top:14px}
+  body.mob #modal .chk input{width:22px;height:22px}
+  body.mob #modal .btns{position:sticky;bottom:0;background:#fff;padding:10px 0 4px;margin-top:10px;flex-wrap:wrap}
+  body.mob #modal .btns button{flex:1;min-height:48px;font-size:15px;border-radius:10px}
+  body.mob #modal .btns .ok{flex-basis:100%;order:-1;font-weight:bold}
+}
+#mChips{display:none}
+body.mob #mChips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
+#mChips button{font:inherit;font-size:15px;min-height:42px;padding:8px 12px;border-radius:999px;border:1px solid #2E75B6;background:#EEF4FB;color:#1F4E78}
+#mChips button.alt{border-color:#999;background:#F3F3F3;color:#444}
 </style>
 </head>
 <body>
@@ -268,20 +311,23 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
   <div id="printZone"></div>
 </main>
 <div id="mobile">
-  <div class="mbar">
-    <button class="nav" id="mPrev">‹</button>
-    <input type="date" id="mDateInput" style="flex:1;font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px">
-    <button class="nav" id="mNext">›</button>
-    <button id="mAll" title="Tous les salariés / mon planning">👥</button>
-  </div>
-  <div class="mbar" style="border-top:none">
-    <select id="mEmp" style="flex:1"></select>
-    <button id="mSem">Semaine</button>
+  <div id="mTop">
+    <div class="mbar mnav">
+      <button class="nav" id="mPrev" aria-label="Précédent">‹</button>
+      <div id="mDateLbl"><span id="mDateTxt"></span><input type="date" id="mDateInput" aria-label="Choisir une date"></div>
+      <button class="nav" id="mNext" aria-label="Suivant">›</button>
+    </div>
+    <div class="mbar mopts">
+      <button id="mToday">Aujourd'hui</button>
+      <button id="mSem">Semaine</button>
+      <select id="mEmp" aria-label="Salarié"></select>
+      <button id="mAll" style="display:none">👥</button>
+    </div>
+    <div id="mStatus"></div>
   </div>
   <div id="mContent"></div>
   <div id="mFoot">
-    <div id="mStatus"></div>
-    <div>Touchez une ligne pour modifier. Pour planifier un salarié absent de la liste, choisissez-le dans le menu en haut.</div>
+    <div>Touchez une ligne pour saisir ou modifier. Glissez à gauche ou à droite pour changer de jour.</div>
     <div id="mWho" style="margin-top:6px"></div>
     <button id="mLogout">Se déconnecter</button>
   </div>
@@ -451,6 +497,7 @@ header{padding-top:calc(10px + env(safe-area-inset-top))}
   <div id="modal">
     <h3 id="mTitle"></h3>
     <div class="dt" id="mDate"></div>
+    <div id="mChips"></div>
     <label>Créneau 1 <span style="color:#999">(HH:MM/HH:MM, nuit : ajouter +)</span></label>
     <input type="text" id="s0" placeholder="ex. 09:00/21:00 ou 21:00/09:00+">
     <label>Créneau 2</label>
@@ -971,9 +1018,12 @@ function blocJour(d){
   const cls=FERIES.has(d)?'fer':((wd===0||wd===6)?'we':'');
   const liste = mFiltre>=0 ? [state[mFiltre]] : state.filter(e=>isVisible(e)&&actifJour(e,d));
   let corps='', tot=0;
-  liste.forEach(emp=>{ if(!emp) return; let l=ligneMob(emp,d);
-    if(!l && mFiltre>=0) l=`<div class="mrow" data-e="${mFiltre}" data-d="${d}"><span class="who">${esc(emp.nom)} ${esc(emp.prenom)}</span><span class="what" style="color:#2E75B6">＋ Saisir</span></div>`;
-    corps+=l; tot+=dayHours(emp.days[d]||{}); });
+  let libres='';
+  liste.forEach(emp=>{ if(!emp) return; const l=ligneMob(emp,d);
+    if(l) corps+=l;
+    else if(mFiltre>=0 || mMode==='jour') libres+=`<div class="mrow off" data-e="${state.indexOf(emp)}" data-d="${d}"><span class="who">${esc(emp.nom)} ${esc(emp.prenom)}</span><span class="what">＋</span></div>`;
+    tot+=dayHours(emp.days[d]||{}); });
+  if(libres){ if(corps && mFiltre<0) corps+='<div class="msub">Sans horaire ce jour</div>'; corps+=libres; }
   if(!corps) corps='<div class="mempty">Personne de planifié</div>';
   return `<div class="mday ${cls}"><h4><span>${jourFR(d)}</span><span>${FERIES.has(d)?'FÉRIÉ':''}</span></h4>${corps}
     ${tot?`<div class="mtot">Total : ${fmtH(Math.round(tot*100)/100)} h</div>`:''}</div>`;
@@ -984,6 +1034,16 @@ function renderMob(){
     sel.innerHTML='<option value="-1">— Toute l\'équipe —</option>'+state.map((e,i)=>`<option value="${i}">${esc(e.nom)} ${esc(e.prenom)}</option>`).join('');
   sel.value=String(mFiltre);
   document.getElementById('mDateInput').value=mDay;
+  (function(){
+    const f=o=>new Date(o+'T12:00:00');
+    let t=f(mDay).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+    if(mMode!=='jour'){ const a=f(mDay); a.setDate(a.getDate()-((a.getDay()+6)%7)); const b=new Date(a); b.setDate(b.getDate()+6);
+      t='Sem. du '+a.getDate()+(a.getMonth()!==b.getMonth()?' '+a.toLocaleDateString('fr-FR',{month:'short'}):'')+' au '+b.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}); }
+    document.getElementById('mDateTxt').textContent=t;
+    const tk=todayKey();
+    document.getElementById('mToday').classList.toggle('on', mMode==='jour' && mDay===tk);
+    document.getElementById('mSem').classList.toggle('on', mMode!=='jour');
+  })();
   document.getElementById('mSem').textContent = mMode==='jour' ? 'Semaine' : 'Jour';
   let h='';
   if(mMode==='jour') h=blocJour(mDay);
@@ -1150,6 +1210,7 @@ function openModal(ei,d){
   document.getElementById('mRh').checked=!!day.rh;
   document.getElementById('mSej').value=day.sej?String(day.sej):'';
   document.getElementById('mNote').value=(day.n||[]).join(' / ');
+  chipsModal(ei,d);
   document.getElementById('ovl').classList.add('on');
   if(!MOB.matches) document.getElementById('s0').focus();
 }
@@ -2129,6 +2190,25 @@ document.getElementById('mContent').addEventListener('click',e=>{
   const ei=+r.dataset.e; if(!state[ei]) return;
   openModal(ei,r.dataset.d);
 });
+document.getElementById('mToday').onclick=()=>{ mDay=todayKey(); renderMob(); window.scrollTo(0,0); };
+(function(){ // glisser à gauche / à droite pour changer de jour (ou de semaine)
+  let x0=null,y0=null; const el=document.getElementById('mContent');
+  el.addEventListener('touchstart',e=>{ if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;} },{passive:true});
+  el.addEventListener('touchend',e=>{ if(x0===null) return; const dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)>70 && Math.abs(dy)<45) decale(dx<0?1:-1); },{passive:true});
+})();
+/* saisie rapide : créneaux les plus utilisés + copie de la veille */
+function chipsModal(ei,d){
+  const box=document.getElementById('mChips'); if(!box) return; box.innerHTML='';
+  if(!MOB.matches) return;
+  const freq={}; state.forEach(e=>{ for(const k in (e.days||{})){ (e.days[k].s||[]).forEach(s=>{freq[s]=(freq[s]||0)+1;}); } });
+  const top=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,6);
+  const put=v=>{ const ins=[0,1,2].map(i=>document.getElementById('s'+i)); const cible=ins.find(i=>!i.value.trim())||ins[0]; cible.value=v; cible.classList.remove('bad'); };
+  top.forEach(s=>{ const b=document.createElement('button'); b.type='button'; b.textContent=s; b.onclick=()=>put(s); box.appendChild(b); });
+  const p=new Date(d+'T12:00:00'); p.setDate(p.getDate()-1); const veille=(state[ei].days||{})[p.toISOString().slice(0,10)];
+  if(veille && veille.s && veille.s.length){ const b=document.createElement('button'); b.type='button'; b.className='alt'; b.textContent='↺ Comme la veille';
+    b.onclick=()=>{ [0,1,2].forEach(i=>{document.getElementById('s'+i).value=veille.s[i]||'';}); }; box.appendChild(b); }
+}
 document.getElementById('mPrev').onclick=()=>decale(-1);
 document.getElementById('mNext').onclick=()=>decale(1);
 document.getElementById('mDateInput').onchange=e=>{ if(e.target.value){mDay=e.target.value;renderMob();} };
